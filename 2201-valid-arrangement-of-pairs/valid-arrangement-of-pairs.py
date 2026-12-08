@@ -4,22 +4,17 @@ class Solution(object):
         :type pairs: List[List[int]]
         :rtype: List[List[int]]
         """
-        graph = defaultdict(list)
-        degrees = defaultdict(int)
-        for start, end in pairs:
-            graph[start].append(end)
-            degrees[start] += 1
-            degrees[end] -= 1
-        start_node = pairs[0][0]
-        for i in degrees:
-            if degrees[i] == 1:
-                start_node = i
-                break
-        ans = []
-        def construct(node):
-            while graph[node]:
-                next_node = graph[node].pop()
-                construct(next_node)
-                ans.append((node, next_node))
-        construct(start_node)
-        return ans[::-1]
+        adj = collections.defaultdict(list)
+        degree = collections.defaultdict(int)
+        for u, v in pairs: 
+            adj[u].append(v)
+            degree[u] += 1
+            degree[v] -= 1       
+        result = []
+        stk = [next((u for u, c in degree.iteritems() if c == 1), next(degree.iterkeys()))]
+        while stk:
+            while adj[stk[-1]]: 
+                stk.append(adj[stk[-1]].pop())
+            result.append(stk.pop())
+        result.reverse()
+        return [[result[i], result[i+1]] for i in xrange(len(result)-1)]
