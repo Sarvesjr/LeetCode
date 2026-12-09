@@ -4,8 +4,7 @@ class Solution(object):
         :type nums: List[int]
         :rtype: List[int]
         """
-        prefixSum = [0]*len(nums)
-        prefixSum[0] = nums[0]
-        for i in range(1,len(nums)):
-            prefixSum[i] = prefixSum[i-1] + nums[i]
-        return prefixSum
+        n=len(nums)
+        for i in range (n-1):
+            nums[i+1]+=nums[i]
+        return nums
