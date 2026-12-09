@@ -4,10 +4,12 @@ class Solution(object):
         :type nums: List[int]
         :rtype: int
         """
-        leftSum, rightSum = 0, sum(nums)
-        for i, val in enumerate(nums):
-            rightSum -= val
-            if leftSum == rightSum:
+        total = 0
+        for num in nums:
+            total+=num
+        leftSum=0
+        for i in range(len(nums)):
+            if leftSum == total-leftSum-nums[i]:
                 return i
-            leftSum+= val
+            leftSum+=nums[i]
         return -1
