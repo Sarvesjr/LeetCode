@@ -1,12 +1,12 @@
 class Solution {
     public int maxSubArray(int[] nums) {
-        int curr = nums[0];
-        int res = nums[0];
+        int currentSum = nums[0];
+        int result = nums[0];
 
         for(int i=1;i<nums.length;i++){
-            curr = Math.max(nums[i], curr+nums[i]);
-            res = Math.max(res, curr);
+            currentSum = Math.max(nums[i], currentSum+nums[i]);
+            result = Math.max(currentSum, result);
         }
-        return res;
+        return result;
     }
 }
