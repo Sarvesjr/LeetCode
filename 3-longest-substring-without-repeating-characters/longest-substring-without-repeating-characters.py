@@ -4,15 +4,12 @@ class Solution(object):
         :type s: str
         :rtype: int
         """
-        left,right=0,0
-        maxLen=0
+        l,r,maxLen=0,0,0
         seen=set()
-
-        for right in range(len(s)):
-            while s[right] in seen:
-                seen.remove(s[left])
-                left+=1
-            seen.add(s[right])
-
-            maxLen=max(maxLen, right-left+1)
+        for r in range(len(s)):
+            while s[r] in seen:
+                seen.remove(s[l])
+                l+=1
+            seen.add(s[r])
+            maxLen=max(maxLen,r-l+1)
         return maxLen
