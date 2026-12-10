@@ -1,10 +1,5 @@
 class Solution(object):
     def minSubArrayLen(self, target, nums):
-        """
-        :type target: int
-        :type nums: List[int]
-        :rtype: int
-        """
         minLen = float('inf')
         currSum = 0
         left = 0
