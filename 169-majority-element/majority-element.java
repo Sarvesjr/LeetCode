@@ -3,8 +3,7 @@ class Solution {
         HashMap<Integer,Integer> map = new HashMap<>();
         for(int i=0;i<nums.length;i++){
             map.put(nums[i],map.getOrDefault(nums[i],0)+1);
-            int count = map.get(nums[i]);
-            if(count>nums.length/2){
+            if(map.get(nums[i])>nums.length/2){
                 return nums[i];
             }
         }
