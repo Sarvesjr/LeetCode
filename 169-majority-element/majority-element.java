@@ -1,10 +1,12 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        HashMap<Integer,Integer> map = new HashMap<>();
-        for(int i=0;i<nums.length;i++){
-            map.put(nums[i],map.getOrDefault(nums[i],0)+1);
-            if(map.get(nums[i])>nums.length/2){
-                return nums[i];
+        HashMap<Integer, Integer> map = new HashMap<>();
+        for(int num:nums){
+            int count = map.getOrDefault(num,0)+1;
+            map.put(num, count);
+
+            if(count>(nums.length)/2){
+                return num;
             }
         }
         return -1;
