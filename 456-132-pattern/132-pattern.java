@@ -1,6 +1,5 @@
 class Solution {
     public boolean find132pattern(int[] nums) {
-
         int n = nums.length;
         int[] a = new int[n];
         int top = -1;
