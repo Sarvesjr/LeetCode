@@ -4,11 +4,12 @@ class Solution(object):
         :type matrix: List[List[int]]
         :rtype: List[List[int]]
         """
-        rows=len(matrix)
-        cols=len(matrix[0])
-        res=[[0] * rows for x in range(cols)]
-
-        for r in range(rows):
-            for c in range(cols):
-                res[c][r]=matrix[r][c]
-        return res
+        rows = len(matrix)
+        cols = len(matrix[0])
+        result=[]
+        for i in range (cols):
+            row = []
+            for j in range (rows):
+                row.append(matrix[j][i])
+            result.append(row)
+        return result 
