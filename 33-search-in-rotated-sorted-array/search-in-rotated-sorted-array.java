@@ -4,7 +4,6 @@ class Solution {
         while (l <= r) {
             int m = l + (r - l) / 2;
             if (nums[m] == target) return m;
-
             // Left half is sorted
             if (nums[l] <= nums[m]) {
                 if (target >= nums[l] && target < nums[m]) r = m - 1;
