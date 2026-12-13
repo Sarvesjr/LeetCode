@@ -1,14 +1,15 @@
 class Solution {
     public int[][] transpose(int[][] matrix) {
-        int rows = matrix.length;
-        int cols = matrix[0].length;
-        int[][] res = new int[cols][rows];
+        int row = matrix.length;
+        int col = matrix[0].length;
+        int res[][] = new int[col][row];
+        for(int i = 0; i < row;i++){
+            for(int j = 0 ; j < col ; j++){
+                res[j][i] = matrix[i][j];
 
-        for(int r=0; r<rows;r++){
-            for(int c=0;c<cols;c++){
-                res[c][r] = matrix[r][c];
             }
         }
         return res;
+        
     }
 }
