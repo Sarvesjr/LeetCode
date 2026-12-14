@@ -1,6 +1,6 @@
 class Solution(object):
     def titleToNumber(self, columnTitle):
-        result = 0
+        ans = 0
         for ch in columnTitle:
-            result = result * 26 + (ord(ch)-ord('A')+1)
-        return result
+            ans = ans * 26 + ord(ch) - 64
+        return ans
