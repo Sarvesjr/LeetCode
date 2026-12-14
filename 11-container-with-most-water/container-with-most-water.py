@@ -1,20 +1,11 @@
 class Solution(object):
     def maxArea(self, height):
-        """
-        :type height: List[int]
-        :rtype: int
-        """
-        water = 0
-        l,r = 0, len(height)-1
-
-        while(l<r):
-            h = min(height[l],height[r])
-            w = r-l
-            area=w*h
-            water=max(water,area)
-
-            if height[l]<height[r]:
+        l, r, maxi = 0, len(height)-1, 0
+        while l<r:
+            h = min(height[l], height[r])
+            maxi = max(maxi, (r-l)*h)
+            while(l<r and height[l]<=h):
                 l+=1
-            else:
+            while(l<r and height[r]<=h):
                 r-=1
-        return water
+        return maxi
