@@ -1,15 +1,12 @@
 class Solution {
     public String makeGood(String s) {
-        char[] arr = s.toCharArray();
-        int top=0;
-
-        for(int i=0; i<arr.length; i++){
-            if(top>0 && Math.abs(arr[top-1]-arr[i])==32) top--;
-            else{
-                arr[top]=arr[i];
-                top++;
-            }
+        Stack<Character> stack = new Stack<>();
+        for(char ch:s.toCharArray()){
+            if(!stack.isEmpty() && Math.abs(stack.peek()-ch)==32) stack.pop();
+            else stack.push(ch);
         }
-        return new String(arr, 0, top);
+        StringBuilder sb = new StringBuilder();
+        for(char ch:stack) sb.append(ch);
+        return sb.toString();
     }
 }
