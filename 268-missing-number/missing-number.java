@@ -1,10 +1,10 @@
 class Solution {
     public int missingNumber(int[] nums) {
         int n = nums.length;
-        int total = n*(n+1)/2;
-        for(int num : nums){
-            total -= num;
+        int total = n*(n+1)/2, sum=0;
+        for(int num:nums){
+            sum+=num;
         }
-        return total;
+        return total-sum;
     }
 }
