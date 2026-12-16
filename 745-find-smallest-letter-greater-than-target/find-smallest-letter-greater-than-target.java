@@ -6,6 +6,6 @@ class Solution {
             if(letters[m]>target) r=m;
             else l=m+1;
         }
-        return letters[ l % letters.length];
+        return letters[l%letters.length];
     }
 }
