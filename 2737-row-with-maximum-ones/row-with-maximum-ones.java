@@ -1,6 +1,6 @@
 class Solution {
     public int[] rowAndMaximumOnes(int[][] nums){
-        int m=nums.length, n=nums[0].length, max=0;
+        int m=nums.length, n=nums[0].length, max=0, row=0;
         int[] res = new int[2];
         for(int i=0; i<m; i++){
             int count=0;
@@ -9,10 +9,9 @@ class Solution {
             }
             if(count>max){
                 max=count;
-                res[0]=i;
-                res[1]=max;
+                row=i;
             }
         }
-        return res;
+        return new int[]{row, max};
     }
 }
