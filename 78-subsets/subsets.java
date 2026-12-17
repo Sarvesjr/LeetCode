@@ -12,11 +12,11 @@ class Solution {
         }
         //choose
         list.add(arr[index]);
-        //include
+        //explore
         backtrack(arr, index+1, list, res);
-        //undo
+        //unexplore
         list.remove(list.size()-1);
-        //exclude
+        //unchoose
         backtrack(arr, index+1, list, res);
     }
 }
