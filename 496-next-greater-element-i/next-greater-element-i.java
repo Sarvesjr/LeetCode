@@ -1,17 +1,17 @@
 class Solution {
-    public int[] nextGreaterElement(int[] nums1, int[] nums2) {
-        HashMap<Integer, Integer> map = new HashMap<>();
-        Stack<Integer> stack = new Stack<>();
-
-        for(int num : nums2){
-            while(!stack.isEmpty() && num>stack.peek()) map.put(stack.pop(), num);
-            stack.push(num);
+    public int[] nextGreaterElement(int[] nums1, int[] nums2){
+        int[] res = new int[nums1.length];
+        int[] next = new int[10001];
+        Stack<Integer> st = new Stack<>();
+        for(int x : nums2){
+            while(!st.isEmpty() && x>st.peek()) next[st.pop()]=x;
+            st.push(x);
         }
-
-        int[] result = new int[nums1.length];
         for(int i=0; i<nums1.length; i++){
-            result[i] = map.getOrDefault(nums1[i],-1);
+            int val = next[nums1[i]];
+            if(val==0) res[i]=-1;
+            else res[i]=val;
         }
-        return result;
+        return res;
     }
 }
