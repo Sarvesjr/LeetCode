@@ -8,9 +8,7 @@ class Solution {
         for(int n : numSet){
             if(!numSet.contains(n-1)){
                 int length = 0;
-                while(numSet.contains(n+length)){
-                    length++;
-                }
+                while(numSet.contains(n+length)) length++;
                 longest = Math.max(length, longest);
             }
         }
