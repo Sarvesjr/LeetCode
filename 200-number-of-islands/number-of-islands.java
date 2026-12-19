@@ -1,29 +1,18 @@
 class Solution {
-    public int numIslands(char[][] grid) {
-        int m = grid.length;
-        int n = grid[0].length;
-        int count = 0;
-
-        for (int i=0;i<m;i++){
-            for (int j=0;j<n;j++){
-                if(grid[i][j] == '1'){
-                    count++;
-                    traverse(grid, i, j, m, n);
-                }
+    public int numIslands(char[][] g) {
+        int count=0;
+        for(int i=0; i<g.length; i++){
+            for(int j=0; j<g[0].length; j++){
+                count+= sink(g, i, j);
             }
         }
         return count;
     }
-    
-    public void traverse(char[][] grid, int i, int j, int m, int n){
-        if ( i<0 || j<0 || i>=m || j>=n || grid[i][j]=='0'){
-            return;
-        }
-        grid[i][j] = '0';
 
-        traverse(grid, i, j+1, m, n);
-        traverse(grid, i+1, j, m, n);
-        traverse(grid, i, j-1, m, n);
-        traverse(grid, i-1, j, m, n);
+    int sink(char[][]g, int i, int j){
+        if(i<0 || j<0 || i==g.length || j==g[0].length || g[i][j]=='0') return 0;
+        g[i][j]='0';
+        sink(g, i+1,j); sink(g, i-1,j); sink(g, i, j+1); sink(g, i, j-1);
+        return 1;
     }
 }
