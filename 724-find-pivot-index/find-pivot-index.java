@@ -1,12 +1,10 @@
 class Solution {
     public int pivotIndex(int[] nums) {
-        int total=0, sum=0;
-        for(int num:nums){
-            total+=num;
-        }
-        for(int i=0;i<nums.length;i++){
-            if(sum==total-sum-nums[i]) return i;
-            sum+=nums[i];
+        int total=0, left=0;
+        for(int num:nums) total+=num;
+        for(int i=0; i<nums.length; i++){
+            if(left==total-left-nums[i]) return i;
+            left+=nums[i];
         }
         return -1;
     }
