@@ -1,12 +1,12 @@
 class Solution {
     public boolean isValid(String s) {
-        Stack <Character> st = new Stack<>();
+        Stack<Character> stack = new Stack<>();
         for(char ch : s.toCharArray()){
-            if(ch=='(') st.push(')');
-            else if(ch=='[') st.push(']');
-            else if(ch=='{') st.push('}');
-            else if(st.isEmpty() || st.pop()!=ch) return false;
+            if(ch=='(') stack.push(')');
+            else if(ch=='[') stack.push(']');
+            else if(ch=='{') stack.push('}');
+            else if(stack.isEmpty() || stack.pop()!=ch) return false;
         }
-        return st.isEmpty();
+        return stack.isEmpty();
     }
 }
