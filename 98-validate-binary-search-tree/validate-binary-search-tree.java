@@ -1,5 +1,5 @@
 class Solution {
-    private TreeNode prev = null;
+    private TreeNode prev=null;
     public boolean isValidBST(TreeNode root) {
         if(root==null) return true;
         if(!isValidBST(root.left)) return false;
