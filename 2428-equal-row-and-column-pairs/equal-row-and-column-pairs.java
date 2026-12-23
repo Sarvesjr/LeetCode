@@ -1,33 +1,19 @@
 class Solution {
     public int equalPairs(int[][] grid) {
-        int pair=0;
-        int temp=0;
-        int row=0;
-        while(temp<=grid.length-1)
-        {
-            HashMap<Integer,Integer> map=new HashMap<>();
-            for(int j=0;j<grid.length;j++)
-            {
-                map.put(j,grid[row][j]);
+        int r = grid.length, c = grid[0].length;
+        int count = 0;
+        for (int i=0;i<r;++i) {
+            for (int j=0;j<c;++j) {
+                if (check(i, j, grid)) count++;
             }
-            for(int i=0;i<grid.length;i++)
-            {
-                int curr=0;
-                for(int k=0;k<grid.length;k++)
-                {
-                    if(map.get(k)!=grid[k][i])
-                    {
-                        curr=0;
-                        break;
-                    }
-                    else
-                        curr=1;
-                }
-                pair+=curr;
-            }
-            row++;
-            temp++;
         }
-        return pair;
+        return count;
+
+    }
+    boolean check(int r, int c, int[][] grid) {
+        for (int i=0;i<grid.length;++i) {
+            if (grid[r][i] != grid[i][c]) return false;
+        }
+        return true;
     }
 }
